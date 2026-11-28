@@ -66,3 +66,5 @@ healthold = 8;
 healthshaketime = 0;
 playerhealthup = false;
 percSet = 0;
+
+sagehud = false;
