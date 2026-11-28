@@ -1,6 +1,23 @@
 if (start)
 {
-	draw_sprite(titlecard_sprite, titlecard_index, 0, 0);
+	var _palinfo = get_pep_palette_info();
+	if !global.swapmode && !obj_player1.ispeppino
+	{
+		shader_set(global.Pal_Shader);
+		pal_swap_set(spr_peppalette, 1, false);
+		draw_sprite(titlecard_sprite, titlecard_index, 0, 0);
+		shader_reset();
+	}
+	else
+	{
+		shader_set(global.Pal_Shader);
+		pattern_set(global.Base_Pattern_Color, sprite_index, image_index, image_xscale, image_yscale, _palinfo.patterntexture);
+		pal_swap_set(spr_peppalette, _palinfo.paletteselect, false);
+		draw_sprite(titlecard_sprite, titlecard_index, 0, 0);
+		pattern_reset();
+		shader_reset();
+	}
+	
 	var s = 1;
 	lang_draw_sprite(title_sprite, title_index, 32 + irandom_range(-s, s), irandom_range(-s, s));
 	for (var i = 0; i < array_length(noisehead); i++)

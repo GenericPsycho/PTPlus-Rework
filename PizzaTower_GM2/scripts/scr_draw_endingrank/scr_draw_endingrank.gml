@@ -6,14 +6,27 @@ function scr_draw_endingrank()
 	}
 	
 	//draw_self();
-	shader_set(global.Pal_Shader);
-	var _palinfo = global.swapmode || !obj_player1.ispeppino ? get_noise_palette_info() : get_pep_palette_info();
-	var _palspr = global.swapmode || !obj_player1.ispeppino ? spr_noisepalette : spr_peppalette;
-	pattern_set(global.Base_Pattern_Color, sprite_index, image_index, image_xscale, image_yscale, _palinfo.patterntexture);
-	pal_swap_set(_palspr, _palinfo.paletteselect, false);
-	draw_self();
-	pattern_reset();
-	shader_reset();
+	
+	if (brownfade < 1)
+	{
+		shader_set(global.Pal_Shader);
+		var _palinfo = global.swapmode || !obj_player1.ispeppino ? get_noise_palette_info() : get_pep_palette_info();
+		var _palspr = global.swapmode || !obj_player1.ispeppino ? spr_noisepalette : spr_peppalette;
+		pattern_set(global.Base_Pattern_Color, sprite_index, image_index, image_xscale, image_yscale, _palinfo.patterntexture);
+		pal_swap_set(_palspr, _palinfo.paletteselect, false);
+		draw_self();
+		pattern_reset();
+		shader_reset();
+	}
+	if (brown)
+	{
+		draw_set_alpha(brownfade);
+		shader_set(shd_rank);
+		draw_rectangle_color(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, c_white, c_white, c_white, c_white, false);
+		draw_self();
+		shader_reset();
+		draw_set_alpha(1);
+	}
 	
 	var spr = noone;
 	switch (sprite_index)
@@ -69,6 +82,18 @@ function scr_draw_endingrank()
 	}
 	if (spr != noone && (sprite_index != spr_rank_wow || lang_get_value("wow_front")))
 	{
-		lang_draw_sprite(spr, image_index, x, y);
+		if (brownfade < 1)
+		{
+			lang_draw_sprite(spr, image_index, x, y);
+		}
+		if (brown)
+		{
+			draw_set_alpha(brownfade);
+			shader_set(shd_rank);
+			draw_rectangle_color(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, c_white, c_white, c_white, c_white, false);
+			lang_draw_sprite(spr, image_index, x, y);
+			shader_reset();
+			draw_set_alpha(1);
+		}
 	}
 }

@@ -9,6 +9,6 @@ if (!obj_player1.ispeppino || global.swapmode)
 	idlespr = spr_noisette_idle;
 	dancespr = spr_noisettedance;
 	palspr = spr_noisettepalette;
-	palinfo = get_noise_palette_info;
+	palinfo = get_noise_palette_info();
 	sprite_index = idlespr;
 }

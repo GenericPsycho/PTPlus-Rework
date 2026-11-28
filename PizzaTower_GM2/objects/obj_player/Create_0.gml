@@ -3,6 +3,10 @@ if (instance_number(object_index) > 1)
 	instance_destroy();
 	exit;
 }
+// PLUS
+issnick = false;
+
+//OG
 global.current_level = noone;
 resetdoisecount = 0;
 global.resetdoise = false;

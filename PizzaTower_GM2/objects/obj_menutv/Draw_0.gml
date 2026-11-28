@@ -12,6 +12,18 @@ if (sprite_index == spr_menutv1_confirmN || sprite_index == spr_menutv1_selected
 	pattern_reset();
 	shader_reset();
 }
+else if (sprite_index == spr_menutv1_confirm || sprite_index == spr_menutv1_selected || sprite_index == spr_menutv2_confirm || sprite_index == spr_menutv2_selected)
+{
+	shader_set(global.Pal_Shader);
+	var game = global.game[obj_mainmenu.currentselect];
+	var pal = game.palette;
+	var tex = game.palettetexture;
+	pattern_set(global.Base_Pattern_Color, sprite_index, image_index, image_xscale, image_yscale, tex);
+	pal_swap_set(obj_mainmenu.currentselect == 1 ? spr_ratmountpalette : spr_peppalette, pal, false);
+	draw_self();
+	pattern_reset();
+	shader_reset();
+}
 else
 {
 	shader_set(global.Pal_Shader);
