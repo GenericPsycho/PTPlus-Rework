@@ -5,6 +5,11 @@ if (is_bossroom() || instance_exists(obj_tutorialbook))
 }
 if (obj_player.state != states.gameover)
 {
+	if (sagehud || obj_player.issnick)
+	{
+		draw_sprite_ext(spr_sageHUD_snick, -1, 125, 60, 1, 1, 1, c_white, alpha)
+		exit;
+	}
 	if (obj_player.x < 250 && obj_player.y < 169)
 	{
 		hud_posY = Approach(hud_posY, -300, 15);
